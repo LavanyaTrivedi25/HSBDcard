@@ -1,0 +1,54 @@
+body {
+  font-family: 'Arial', sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 50px 10px; /* slightly smaller padding for mobile */
+  overflow: hidden;
+  /* No transition here (no fading backgrounds) */
+}
+
+#screenContent {
+  font-size: 6vw; /* scalable text for mobile */
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 2; /* Above canvas */
+  word-wrap: break-word; /* Prevent overflow on small screens */
+}
+
+.emoji-btn {
+  font-size: 12vw; /* scalable emoji size */
+  margin: 5px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: transform 0.3s ease;
+  position: relative;
+}
+
+.emoji-btn:hover {
+  transform: scale(1.2) rotate(10deg);
+}
+
+#confettiCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  z-index: 1; /* Behind text */
+  background: transparent;
+}
+
+/* Optional: make emoji buttons wrap on small screens */
+@media (max-width: 500px) {
+  .emoji-btn {
+    display: inline-block;
+    margin: 3px;
+  }
+  #screenContent {
+    font-size: 7vw;
+  }
+}
